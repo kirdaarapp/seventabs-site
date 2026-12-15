@@ -43,6 +43,10 @@ if (revealTargets.length && 'IntersectionObserver' in window) {
 // be updated by Google Play. Mac has no store yet: direct download.
 export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.seventabs.app';
 export const MS_STORE_URL = 'https://apps.microsoft.com/detail/9N0CP6737D5C';
+// The same two pages, opened in the store apps themselves.
+const PLAY_STORE_APP_URL = 'intent://details?id=com.seventabs.app#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url='
+  + encodeURIComponent(PLAY_STORE_URL) + ';end';
+const MS_STORE_APP_URL = 'ms-windows-store://pdp/?productid=9N0CP6737D5C&mode=mini';
 export const BUILDS = {
   windows: {
     label: L('Windows', 'ويندوز'), store: MS_STORE_URL,
@@ -100,9 +104,24 @@ function startDownload(platform) {
   if (!b) return;
   track('download', platform);
   if (b.store) {
-    // On a phone, opening the Play link in the same tab hands it to the
-    // Play Store app. On a computer, keep 7tabs.org open in this tab.
-    if (platform === 'android') { location.href = b.url; return; }
+    // Open the store APP itself, not the store's web page (the Microsoft
+    // Store web page's button downloads an installer .exe; the Play web
+    // page can stay in the browser). Only on the matching device: a
+    // Windows button on a phone, or an Android button on a computer,
+    // still opens the store's web page.
+    if (platform === 'android' && myPlatform === 'android') {
+      // Play Store app; the browser falls back to the web page by itself
+      // when the Play app isn't there (e.g. Huawei phones).
+      location.href = PLAY_STORE_APP_URL;
+      return;
+    }
+    if (platform === 'windows' && myPlatform === 'windows') {
+      // Microsoft Store app's own install window (what Microsoft's
+      // official "Get it from Microsoft" badge does). Built into
+      // Windows 10 and 11.
+      location.href = MS_STORE_APP_URL;
+      return;
+    }
     // (No 'noopener' feature: with it window.open always returns null,
     // so a blocked popup couldn't be told apart.)
     const w = window.open(b.url, '_blank');
@@ -117,6 +136,11 @@ function startDownload(platform) {
   a.click();
   a.remove();
 }
+
+// Plain store links in page text (help FAQ etc.) also open the store app.
+document.querySelectorAll(`a[href="${PLAY_STORE_URL}"]:not([data-get]), a[href="${MS_STORE_URL}"]:not([data-get])`).forEach((el) => {
+  el.setAttribute('data-get', el.getAttribute('href') === PLAY_STORE_URL ? 'android' : 'windows');
+});
 
 // [data-get]           → "Download for <your device>" (falls back to the
 //                         download page when the device has no build).
