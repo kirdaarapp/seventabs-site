@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدفع لـ SevenTabs — تحويل بنكي</title>
+<meta name="description" content="ادفع اشتراك SevenTabs بالتحويل البنكي: سجّل الدخول، اختر شهري أو سنوي أو مدى الحياة، حوّل المبلغ، وارفع الإيصال. التفعيل خلال 30 دقيقة.">
+<link rel="canonical" href="https://7tabs.org/ar/pay.html">
+<link rel="icon" href="../assets/favicon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SevenTabs">
+<meta property="og:title" content="الدفع لـ SevenTabs — تحويل بنكي">
+<meta property="og:image" content="https://7tabs.org/assets/share-ar.jpg">
+<meta property="og:image:secure_url" content="https://7tabs.org/assets/share-ar.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SevenTabs — المحاسبة والفواتير والمخزون والرواتب في تطبيق واحد">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:image" content="https://7tabs.org/assets/share-ar.jpg">
+<meta property="og:description" content="ادفع اشتراك SevenTabs بالتحويل البنكي: سجّل الدخول، اختر شهري أو سنوي أو مدى الحياة، حوّل المبلغ، وارفع الإيصال. التفعيل خلال 30 دقيقة.">
+<meta property="og:url" content="https://7tabs.org/ar/pay.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="الدفع لـ SevenTabs — تحويل بنكي">
+<meta name="twitter:description" content="ادفع اشتراك SevenTabs بالتحويل البنكي: سجّل الدخول، اختر شهري أو سنوي أو مدى الحياة، حوّل المبلغ، وارفع الإيصال. التفعيل خلال 30 دقيقة.">
+
+<link rel="stylesheet" href="../assets/site.css?v=e8b9de7a8044">
+<link rel="stylesheet" href="../assets/legal.css?v=e8b9de7a8044">
+<link rel="stylesheet" href="../assets/apple.css?v=e8b9de7a8044">
+<link rel="alternate" hreflang="en" href="https://7tabs.org/pay.html">
+<link rel="alternate" hreflang="ar" href="https://7tabs.org/ar/pay.html">
+<link rel="alternate" hreflang="x-default" href="https://7tabs.org/pay.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<meta name="robots" content="noindex">
+<style>
+.pay-wrap{max-width:620px;margin:0 auto;padding:8px 20px 64px}
+.pay-card{background:#fff;border:1px solid #E6E6EE;border-radius:16px;padding:22px 22px 18px;margin:0 0 16px;color:#1A1A1A}
+.pay-card h2{font-size:17px;margin:0 0 12px;font-weight:600}
+.pay-lead{color:#555;font-size:15px;margin:0 0 18px}
+.pay-field{display:block;margin:0 0 12px;font-size:13px;color:#444}
+.pay-field input,.pay-field textarea{display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:11px 12px;border:1px solid #D6D6DE;border-radius:10px;font:inherit;font-size:15px;color:#1A1A1A;background:#fff}
+.pay-field input:focus,.pay-field textarea:focus{outline:2px solid #5B4FF5;border-color:transparent}
+.pay-hint{font-size:13px;color:#666;margin:0 0 12px}
+.pay-btn{display:block;width:100%;border:0;border-radius:999px;background:#0F006C;color:#fff;font:inherit;font-size:15px;font-weight:600;padding:13px;cursor:pointer}
+.pay-btn:disabled{opacity:.6;cursor:wait}
+.pay-link{background:none;border:0;color:#5B4FF5;font:inherit;font-size:13px;cursor:pointer;padding:6px 0;text-decoration:underline}
+.pay-msg{font-size:13px;margin:10px 0 0;line-height:1.5}
+.pay-msg.bad{color:#B3261E}.pay-msg.good{color:#1D6B36}
+.pay-ok{background:#EEF9F1;color:#1D6B36;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.5;margin:0 0 14px}
+.pay-warn{background:#FFF6E5;color:#6B4A00;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.5;margin:0 0 14px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.plan{border:1px solid #D6D6DE;background:#fff;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;font:inherit;color:#1A1A1A}
+.plan.on{border:2px solid #0F006C;background:#F6F5FF}
+.plan b{display:block;font-size:20px;margin:2px 0}
+.plan small{display:block;font-size:11px;color:#666}
+.bank{background:#F7F7FA;border-radius:12px;padding:6px 14px;font-size:14px}
+.bank div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #EBEBF0}
+.bank div:last-child{border-bottom:0}
+.bank span:first-child{color:#666;white-space:nowrap}
+.bank b{font-weight:600;text-align:end;word-break:break-word}
+.bank .mono{font-family:Consolas,Menlo,monospace;direction:ltr;unicode-bidi:embed}
+.copy{background:none;border:1px solid #D6D6DE;border-radius:999px;font:inherit;font-size:12px;color:#5B4FF5;padding:3px 10px;cursor:pointer;margin-inline-start:8px;white-space:nowrap}
+.drop{display:block;border:1.5px dashed #BBB;border-radius:12px;padding:16px;text-align:center;font-size:14px;color:#555;cursor:pointer;margin:0 0 12px}
+.drop input{display:none}
+.pay-foot{font-size:13px;color:#777;text-align:center}
+.co-line{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+@media (max-width:520px){.plan b{font-size:17px}.bank{font-size:13px}.bank div{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap" aria-label="الرئيسية">
+    <a class="brand" href="index.html">
+      <img src="../assets/logo.png" alt="" width="26" height="26">
+      SevenTabs
+    </a>
+    <div class="nav-links">
+      <a href="index.html">نظرة عامة</a>
+      <a href="features.html">المزايا</a>
+      <a href="reviews.html">التقييمات والأفكار</a>
+      <a href="pricing.html">الأسعار</a>
+      <a href="help.html">المساعدة</a>
+    </div>
+    <a class="lang-switch" href="../pay.html" lang="en" hreflang="en">English</a>
+    <a class="nav-cta" href="download.html">تحميل</a>
+  </nav>
+</header>
+
+
+<main>
+<div class="legal-hero wrap" style="max-width:660px"><h1>الدفع لـ SevenTabs</h1><p class="pay-lead">تحويل بنكي، بدون بطاقة. يتم تفعيل حسابك خلال 30 دقيقة (من 9 صباحًا إلى 9 مساءً بتوقيت قطر).</p></div>
+<div class="pay-wrap">
+
+<section class="pay-card" id="stepLogin">
+  <h2>1. تسجيل الدخول</h2>
+  <form id="loginForm">
+    <label class="pay-field">البريد الإلكتروني<input id="email" type="email" autocomplete="username" required dir="ltr"></label>
+    <label class="pay-field">كلمة المرور<input id="password" type="password" autocomplete="current-password" required dir="ltr"></label>
+    <p class="pay-hint">استخدم نفس البريد وكلمة المرور في تطبيق SevenTabs. الدفع لمالك الشركة فقط.</p>
+    <button class="pay-btn" id="loginBtn" type="submit">متابعة</button>
+    <p class="pay-msg" id="loginMsg" role="alert"></p>
+  </form>
+</section>
+
+<section class="pay-card" id="stepCode" hidden>
+  <h2>2. أدخل الرمز المرسل إلى بريدك</h2>
+  <p class="pay-hint">أرسلنا رمزًا من 8 أرقام إلى <b id="codeEmail" dir="ltr"></b></p>
+  <form id="codeForm">
+    <label class="pay-field">الرمز<input id="code" inputmode="numeric" autocomplete="one-time-code" required dir="ltr" maxlength="12" style="letter-spacing:4px;font-size:20px;text-align:center"></label>
+    <button class="pay-btn" id="codeBtn" type="submit">تحقق</button>
+    <p class="pay-msg" id="codeMsg" role="alert"></p>
+  </form>
+  <button class="pay-link" id="resend" type="button">أرسل رمزًا جديدًا</button> ·
+  <button class="pay-link" id="backToLogin" type="button">استخدم بريدًا آخر</button>
+</section>
+
+<div id="stepPay" hidden>
+  <section class="pay-card">
+    <div class="co-line"><div>الدفع لشركة <b id="coName"></b><div class="pay-hint" id="coStatus" style="margin:2px 0 0"></div></div>
+    <a href="#" class="pay-link" id="signOutLink">تسجيل الخروج</a></div>
+  </section>
+  <div class="pay-ok" id="lastPending" hidden></div>
+  <div class="pay-ok" id="lifetimeNote" hidden>لدى شركتك اشتراك مدى الحياة. لا يلزم أي دفع.</div>
+  <div id="payBody">
+  <section class="pay-card">
+    <h2>اختر خطتك</h2>
+    <div class="plans">
+      <button type="button" class="plan" data-plan="monthly" aria-pressed="false">شهري<b>$19</b><small><span dir="ltr">69.16 QAR</span> · شهريًا</small></button>
+      <button type="button" class="plan" data-plan="yearly" aria-pressed="false">سنوي<b>$199</b><small><span dir="ltr">724.36 QAR</span> · سنويًا · وفّر 29$</small></button>
+      <button type="button" class="plan" data-plan="lifetime" aria-pressed="false">مدى الحياة<b>$699</b><small><span dir="ltr">2,544.36 QAR</span> · دفعة واحدة</small></button>
+    </div>
+  </section>
+  <section class="pay-card">
+    <h2>حوّل المبلغ</h2>
+    <div class="bank">
+      <div><span>المبلغ المطلوب تحويله</span><b><span class="mono" id="amountQar"></span> <span id="amountUsd" style="font-weight:400;color:#666"></span></b></div>
+      <div><span>اسم الحساب</span><b><span id="bAcct">Agroprime For Trading</span><button type="button" class="copy" data-copy="bAcct">نسخ</button></b></div>
+      <div><span>البنك</span><b>United Bank Limited (UBL), Corniche Branch (0908)</b></div>
+      <div><span>IBAN</span><b><span class="mono" id="bIban" data-raw="QA27UNIL000000000000400139263">QA27 UNIL 0000 0000 0000 4001 3926 3</span><button type="button" class="copy" data-copy="bIban">نسخ</button></b></div>
+      <div><span>رقم الحساب</span><b><span class="mono" id="bNo">400139263</span><button type="button" class="copy" data-copy="bNo">نسخ</button></b></div>
+      <div><span>SWIFT</span><b><span class="mono" id="bSwift">UNILQAQA</span><button type="button" class="copy" data-copy="bSwift">نسخ</button></b></div>
+      <div><span>المرجع</span><b><span class="mono" id="ref"></span><button type="button" class="copy" data-copy="ref">نسخ</button></b></div>
+    </div>
+    <p class="pay-hint" style="margin:10px 0 0">اكتب المرجع في ملاحظة التحويل لنتمكن من مطابقة دفعتك بسرعة.</p>
+  </section>
+  <section class="pay-card">
+    <h2>أرسل لنا الإيصال</h2>
+    <form id="payForm">
+      <label class="drop"><input id="receipt" type="file" accept="image/jpeg,image/png,application/pdf"><span id="receiptName">اضغط لإضافة صورة أو PDF لإيصال التحويل</span></label>
+      <label class="pay-field">اسم الشركة في الفاتورة<input id="billName" maxlength="200" required></label>
+      <label class="pay-field">العنوان في الفاتورة<textarea id="billAddr" rows="2" maxlength="500" required></textarea></label>
+      <label class="pay-field">ملاحظة (اختياري)<input id="note" maxlength="300"></label>
+      <button class="pay-btn" id="payBtn" type="submit">إرسال الدفعة</button>
+      <p class="pay-msg" id="payMsg" role="alert"></p>
+    </form>
+  </section>
+  </div>
+</div>
+
+<section class="pay-card" id="stepDone" hidden>
+  <div class="pay-ok" style="font-size:16px;margin:0 0 10px"><b>✓ شكرًا لك! وصلتنا بيانات دفعتك.</b></div>
+  <p class="pay-hint">أرسلنا تأكيدًا إلى <b id="doneEmail" dir="ltr"></b>.</p>
+  <p class="pay-hint">سيتم تفعيل حسابك خلال 30 دقيقة (من 9 صباحًا إلى 9 مساءً بتوقيت قطر). لا تحتاج لفعل أي شيء في التطبيق، فهو يتحدث تلقائيًا.</p>
+</section>
+
+<p class="pay-foot">أسئلة؟ راسلنا على <a href="mailto:support@7tabs.org">support@7tabs.org</a><br>يراجع موظف كل دفعة، وتصلك رسالة في كل خطوة.</p>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <a class="brand" href="index.html">
+        <img src="../assets/logo.png" alt="" width="26" height="26">
+        SevenTabs
+      </a>
+      <div class="foot-links">
+        <a href="features.html">المزايا</a>
+        <a href="pricing.html">الأسعار</a>
+        <a href="reviews.html">التقييمات والأفكار</a>
+        <a href="download.html">تحميل</a>
+        <a href="help.html">المساعدة</a>
+        <a href="help.html#contact">تواصل معنا</a>
+        <a href="privacy.html">الخصوصية</a>
+        <a href="terms.html">الشروط</a>
+        <a href="delete-account.html">حذف الحساب</a>
+      </div>
+    </div>
+    <div class="foot-copy">© <span id="year"></span> SevenTabs (7 Tabs) · 7tabs.org</div>
+  </div>
+</footer>
+
+<script type="module" src="../assets/site.js?v=e8b9de7a8044"></script>
+<script type="module" src="../assets/pay.js?v=e8b9de7a8044"></script>
+
+</body>
+</html>
