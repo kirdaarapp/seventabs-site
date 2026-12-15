@@ -35,14 +35,24 @@ if (revealTargets.length && 'IntersectionObserver' in window) {
 }
 
 // ---- Downloads ----
+// Android and Windows come from the official stores (automatic updates,
+// no "unknown app" warnings). The website .apk / .zip files stay online
+// for copies already installed from this website: those keep updating
+// themselves from them (see lib/core/app_version.dart), and the website
+// .apk is signed with a different key than the Play copy, so it can't
+// be updated by Google Play. Mac has no store yet: direct download.
+export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.seventabs.app';
+export const MS_STORE_URL = 'https://apps.microsoft.com/detail/9N0CP6737D5C';
 export const BUILDS = {
   windows: {
-    label: L('Windows', 'ويندوز'), file: 'SevenTabs-Windows.zip',
-    url: 'https://github.com/kirdaarapp/seventabs-site/releases/latest/download/SevenTabs-Windows.zip',
+    label: L('Windows', 'ويندوز'), store: MS_STORE_URL,
+    cta: L('Get it from Microsoft Store', 'احصل عليه من Microsoft Store'),
+    url: MS_STORE_URL,
   },
   android: {
-    label: L('Android', 'أندرويد'), file: 'SevenTabs-Android.apk',
-    url: 'https://github.com/kirdaarapp/seventabs-site/releases/latest/download/SevenTabs-Android.apk',
+    label: L('Android', 'أندرويد'), store: PLAY_STORE_URL,
+    cta: L('Get it on Google Play', 'احصل عليه من Google Play'),
+    url: PLAY_STORE_URL,
   },
   mac: {
     label: L('Mac', 'ماك'), file: 'SevenTabs-macOS.zip',
@@ -89,6 +99,16 @@ function startDownload(platform) {
   const b = BUILDS[platform];
   if (!b) return;
   track('download', platform);
+  if (b.store) {
+    // On a phone, opening the Play link in the same tab hands it to the
+    // Play Store app. On a computer, keep 7tabs.org open in this tab.
+    if (platform === 'android') { location.href = b.url; return; }
+    // (No 'noopener' feature: with it window.open always returns null,
+    // so a blocked popup couldn't be told apart.)
+    const w = window.open(b.url, '_blank');
+    if (w) { try { w.opener = null; } catch (_) { /* ignore */ } } else location.href = b.url;
+    return;
+  }
   const a = document.createElement('a');
   a.href = b.url;
   a.setAttribute('download', b.file);
@@ -107,13 +127,16 @@ document.querySelectorAll('[data-get]').forEach((el) => {
   const icon = el.querySelector('[data-get-icon]');
   if (!el.getAttribute('data-get')) {
     if (want && BUILDS[want]) {
-      if (label) label.textContent = L(`Download for ${BUILDS[want].label}`, `حمّل لـ${BUILDS[want].label}`);
+      if (label) label.textContent = BUILDS[want].cta || L(`Download for ${BUILDS[want].label}`, `حمّل لـ${BUILDS[want].label}`);
       if (icon) icon.innerHTML = ICONS[want];
     } else {
       if (label) label.textContent = L('See all downloads', 'كل التحميلات');
       if (icon) icon.innerHTML = '';
     }
   }
+  // Store builds: a real store link (works without this script, and
+  // long-press / copy link gives the store page).
+  if (want && BUILDS[want] && BUILDS[want].store && el.tagName === 'A') el.href = BUILDS[want].store;
   el.addEventListener('click', (e) => {
     if (!want || !BUILDS[want]) return; // let the link open download.html
     e.preventDefault();

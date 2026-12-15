@@ -179,6 +179,7 @@ footer::before{display:none}
 .a-plat > svg{width:44px;height:44px;fill:var(--ink)}
 .a-plat h3{font-size:21px;margin:12px 0 0}
 .a-plat p{color:var(--ink-dim);font-size:14px;margin:6px 0 18px}
+.a-plat .a-alt{font-size:13px;color:var(--ink-dim);margin-top:10px;text-decoration:underline}
 .a-tag{display:inline-block;background:#eeeaff;color:var(--accent);font-size:12px;font-weight:600;border-radius:980px;padding:4px 10px;margin-bottom:10px;visibility:hidden}
 .a-plat.me .a-tag{visibility:visible}
 .a-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px;counter-reset:s}
@@ -222,7 +223,8 @@ footer::before{display:none}
   .a-plat > svg{grid-row:span 2}
   .a-plat h3{margin:0;font-size:18px}
   .a-plat p{margin:0}
-  .a-plat .a-btn{grid-row:1/3;grid-column:3}
+  .a-plat .a-btn{grid-row:1/3;grid-column:3;white-space:nowrap;padding:10px 16px}
+  .a-plat .a-alt{grid-column:2/4;margin-top:8px}
   .a-mbar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:80;background:rgba(29,29,31,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:#fff;border-radius:20px;padding:10px 10px 10px 16px;align-items:center;gap:12px;font-size:14px}
   .a-mbar img{width:34px;height:34px;border-radius:9px}
   .a-mbar div{flex:1;min-width:0}
